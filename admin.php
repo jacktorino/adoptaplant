@@ -934,7 +934,7 @@ require_admin_login();
         const API_BASE =
             "api/plants.php";
 
-        const PUBLIC_PLANT_URL = "http://172.16.41.5:8080/plant /plant.php"
+        const PUBLIC_PLANT_URL = "http://localhost:8000/plant.php"
         //"https://adoptaplant.uvbeams.com/plant.php";
 
 

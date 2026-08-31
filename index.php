@@ -115,14 +115,6 @@
   .modal-overlay{transition: opacity .3s ease;}
   .modal-panel{transition: transform .35s cubic-bezier(.16,.8,.28,1), opacity .35s ease;}
 
-  /* ---------- scanner ---------- */
-  .scan-line{animation: scanmove 2.2s ease-in-out infinite;}
-  @keyframes scanmove{
-    0%{ top: 8%; opacity:.2;}
-    50%{ top: 90%; opacity:1;}
-    100%{ top: 8%; opacity:.2;}
-  }
-
   /* ---------- campus map pin pulse ---------- */
   .pin-ring{animation: ringpulse 2.4s ease-out infinite;}
   @keyframes ringpulse{
@@ -184,9 +176,70 @@
     -webkit-backdrop-filter: blur(16px);
   }
 
+  /* ---------- hero potted plant ---------- */
+  #hero-potted-plant{ cursor: pointer; }
+  .hero-plant-sway{
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: heroPlantIdle 6s ease-in-out infinite;
+  }
+  #hero-potted-plant:hover .hero-plant-sway{
+    animation-duration: 2.6s;
+  }
+  .hero-plant-sway.hero-plant-poke{
+    animation: heroPlantBounce .7s cubic-bezier(.34,1.56,.64,1) 1;
+  }
+  @keyframes heroPlantIdle{
+    0%{ transform: rotate(-1.8deg) scale(1); }
+    50%{ transform: rotate(2deg) scale(1.012); }
+    100%{ transform: rotate(-1.8deg) scale(1); }
+  }
+  @keyframes heroPlantBounce{
+    0%{ transform: rotate(0deg) scale(1); }
+    25%{ transform: rotate(-7deg) scale(1.05); }
+    55%{ transform: rotate(5deg) scale(0.97); }
+    80%{ transform: rotate(-2deg) scale(1.015); }
+    100%{ transform: rotate(0deg) scale(1); }
+  }
+  .hero-plant-leaves{
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transition: transform .6s cubic-bezier(.16,.8,.28,1);
+  }
+  #hero-potted-plant:hover .hero-plant-leaves{
+    transform: rotate(3deg) scale(1.04);
+  }
+  .hero-plant-leaves .leaf-float{
+    animation-duration: 5s;
+  }
+  .hero-plant-leaves .leaf-float-slow{
+    animation-duration: 6.5s;
+  }
+  .hero-plant-leaves .leaf-float-slower{
+    animation-duration: 8s;
+  }
+  .hero-qr-tag{
+    cursor: pointer;
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    transition: transform .3s ease;
+  }
+  .hero-qr-tag:hover, .hero-qr-tag:focus-visible{
+    transform: rotate(-3deg) scale(1.06);
+  }
+  .hero-tag-pulse{
+    animation: heroTagPulse 2.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @keyframes heroTagPulse{
+    0%,100%{ opacity:.55; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.15); }
+  }
+
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    .leaf-float, .leaf-float-slow, .leaf-float-slower, .scan-line, .pin-ring, .vine-trunk, .vine-trunk-rev{animation: none !important;}
+    .leaf-float, .leaf-float-slow, .leaf-float-slower, .pin-ring, .vine-trunk, .vine-trunk-rev, .hero-plant-sway, .hero-qr-tag, .hero-tag-pulse{animation: none !important;}
     .reveal{opacity:1 !important; transform:none !important; transition:none !important;}
     .plant-card, .plant-card .plant-img, .plant-card .card-arrow, .plant-card .card-leaf{transition:none !important;}
     .process-line-fill, .process-line-h-fill{transition:none !important;}
@@ -240,7 +293,7 @@
         <i data-lucide="leaf" style="width:18px;height:18px;color:#2F6B4F"></i>
       </span>
       <span class="flex flex-col leading-none">
-        <span class="nav-word font-display text-[15px] text-[#223529]">Campus Plant Registry</span>
+        <span class="nav-word font-display text-[15px] text-white">Adopt A Plant</span>
         <span class="nav-tag font-tag text-[9px] tracking-[0.16em] uppercase text-[#8FAE85]">University Campus</span>
       </span>
     </a>
@@ -362,14 +415,14 @@
           </h1>
 
           <p class="font-body text-[15.5px] md:text-[16.5px] leading-relaxed text-[#DDE9DF]/90 mt-6 max-w-md">
-            Every plant on campus carries a QR tag and a story. Scan one to meet it, learn who cares for it, and see where it grows.
+            Every plant on campus carries a QR tag and a story. Scan one with your phone's camera to meet it, or register a new plant to give it a tag of its own.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-3 mt-9">
-            <button id="open-scanner" class="btn-primary inline-flex items-center justify-center gap-2.5 bg-white text-[#1C3E2E] font-semibold text-[14.5px] px-7 py-4 rounded-full shadow-[0_16px_34px_-14px_rgba(0,0,0,.45)]">
-              <i data-lucide="qr-code" style="width:18px;height:18px"></i>
-              Scan a Plant QR
-            </button>
+            <a href="register.php" class="btn-primary inline-flex items-center justify-center gap-2.5 bg-white text-[#1C3E2E] font-semibold text-[14.5px] px-7 py-4 rounded-full shadow-[0_16px_34px_-14px_rgba(0,0,0,.45)]">
+              <i data-lucide="sprout" style="width:18px;height:18px"></i>
+              Register a Plant
+            </a>
             <a href="#registry" class="btn-secondary inline-flex items-center justify-center gap-2 border border-white/30 text-white font-medium text-[14.5px] px-7 py-4 rounded-full">
               Explore the Registry
               <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
@@ -382,38 +435,85 @@
           </div>
         </div>
 
-        <!-- signature element: a specimen branch breaking past the panel's edge -->
-        <div class="relative hidden lg:block h-[420px]">
-          <svg class="absolute -right-16 xl:-right-24 -top-4 h-[520px] w-auto max-w-none drop-shadow-[0_30px_50px_rgba(0,0,0,.45)]" viewBox="0 0 360 640" fill="none">
+        <!-- signature element: a big potted plant with a swinging, clickable QR tag -->
+        <div id="hero-potted-plant" class="relative hidden lg:block h-[460px]">
+          <svg class="absolute right-0 xl:right-6 -top-4 h-[540px] w-auto max-w-none drop-shadow-[0_30px_50px_rgba(0,0,0,.45)]" viewBox="0 0 340 560" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#5C8A63"/>
+              <linearGradient id="heroPotLeafA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6E9A72"/>
                 <stop offset="100%" stop-color="#213F2C"/>
               </linearGradient>
-              <linearGradient id="leafB" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stop-color="#123222"/>
-                <stop offset="100%" stop-color="#3C6B4A"/>
+              <linearGradient id="heroPotLeafB" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#173926"/>
+                <stop offset="100%" stop-color="#457A54"/>
               </linearGradient>
-              <linearGradient id="leafC" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#7FA274"/>
+              <linearGradient id="heroPotLeafC" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8FB482"/>
                 <stop offset="100%" stop-color="#2C4E37"/>
               </linearGradient>
+              <linearGradient id="heroPotBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C97E4D"/>
+                <stop offset="100%" stop-color="#8C4A2A"/>
+              </linearGradient>
+              <linearGradient id="heroPotRim" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E0A46E"/>
+                <stop offset="100%" stop-color="#B06B3E"/>
+              </linearGradient>
+              <radialGradient id="heroPotShadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0B1710" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#0B1710" stop-opacity="0"/>
+              </radialGradient>
             </defs>
-            <path d="M330 10C300 90 250 140 260 220C270 300 200 340 210 420C220 495 150 540 160 620" stroke="#1C3A28" stroke-width="6" stroke-linecap="round"/>
-            <g transform="translate(258,40) rotate(18)"><path d="M0 0C40 -10 78 14 84 56C90 96 58 124 20 116C-16 108 -38 26 0 0Z" fill="url(#leafC)"/></g>
-            <g transform="translate(200,150) rotate(-12)"><path d="M0 0C44 -12 86 12 92 58C99 102 64 132 22 122C-16 113 -40 24 0 0Z" fill="url(#leafA)"/></g>
-            <g transform="translate(270,190) rotate(30)"><path d="M0 0C36 -8 70 12 76 50C82 87 52 112 18 104C-14 96 -34 22 0 0Z" fill="url(#leafB)"/></g>
-            <g transform="translate(190,320) rotate(-20)"><path d="M0 0C42 -11 82 12 88 55C95 97 61 126 21 117C-15 108 -38 24 0 0Z" fill="url(#leafC)"/></g>
-            <g transform="translate(250,370) rotate(22)"><path d="M0 0C34 -8 66 11 72 48C78 83 50 106 18 99C-12 92 -32 20 0 0Z" fill="url(#leafA)"/></g>
-            <g transform="translate(150,470) rotate(-8)"><path d="M0 0C40 -10 78 13 84 54C90 93 58 120 20 112C-16 104 -37 24 0 0Z" fill="url(#leafB)"/></g>
-            <g transform="translate(210,540) rotate(16)"><path d="M0 0C32 -7 62 10 68 45C74 78 47 100 17 93C-11 87 -30 19 0 0Z" fill="url(#leafC)"/></g>
+
+            <!-- ground shadow -->
+            <ellipse cx="170" cy="524" rx="112" ry="20" fill="url(#heroPotShadow)"/>
+
+            <!-- whole plant sways gently at idle -->
+            <g class="hero-plant-sway">
+
+              <!-- stem -->
+              <path d="M170 380C168 320 176 260 170 210C165 170 178 140 172 100" stroke="#2C4E37" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- leaf canopy, responds a little on hover -->
+              <g class="hero-plant-leaves">
+                <g transform="translate(96,60) rotate(-14) scale(1.5)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafA)"/></g>
+                <g transform="translate(178,20) rotate(10) scale(1.7)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafB)"/></g>
+                <g transform="translate(210,90) rotate(26) scale(1.4)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafC)"/></g>
+                <g transform="translate(70,140) rotate(-24) scale(1.6)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafC)"/></g>
+                <g transform="translate(190,180) rotate(16) scale(1.3)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafA)"/></g>
+                <g transform="translate(120,220) rotate(-8) scale(1.5)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafB)"/></g>
+                <g transform="translate(150,10) rotate(0) scale(1.2)"><path d="M23 4C31 10 40 16 40 26C40 35 32 42 23 42C14 42 6 35 6 26C6 16 15 10 23 4Z" fill="url(#heroPotLeafC)"/></g>
+              </g>
+
+            </g>
+
+            <!-- pot (stays put, doesn't sway with the foliage) -->
+            <path d="M112 380L124 500C125 508 133 514 141 514H199C207 514 215 508 216 500L228 380H112Z" fill="url(#heroPotBody)" stroke="#6E3A20" stroke-width="1.5"/>
+            <path d="M104 380C104 371 112 364 122 364H218C228 364 236 371 236 380C236 389 228 396 218 396H122C112 396 104 389 104 380Z" fill="url(#heroPotRim)" stroke="#6E3A20" stroke-width="1.5"/>
+            <path d="M132 420H208" stroke="#6E3A20" stroke-width="1" opacity="0.35"/>
+            <path d="M138 460H202" stroke="#6E3A20" stroke-width="1" opacity="0.3"/>
+
+            <!-- QR marker stake, planted directly in the pot's soil (does not sway with the plant) -->
+            
+            <g class="hero-qr-tag" id="hero-qr-tag">
+              <path d="M200 383C198 355 204 328 200 302" stroke="#7A8F73" stroke-width="4" stroke-linecap="round"/>
+              <rect x="172" y="254" width="56" height="56" rx="8" fill="#FBFAF6" stroke="#2F6B4F" stroke-width="1.5"/>
+              <g fill="#223529">
+                <rect x="180" y="262" width="10" height="10"/>
+                <rect x="194" y="262" width="6" height="6"/>
+                <rect x="210" y="262" width="10" height="10"/>
+                <rect x="180" y="276" width="6" height="6"/>
+                <rect x="202" y="274" width="8" height="8"/>
+                <rect x="180" y="290" width="10" height="10"/>
+                <rect x="196" y="292" width="6" height="6"/>
+                <rect x="212" y="288" width="8" height="8"/>
+              </g>
+              <circle class="hero-tag-pulse" cx="228" cy="254" r="4" fill="#2F6B4F"/>
+            </g>
+           
           </svg>
 
-          <div class="absolute left-0 bottom-2 glass-surface-strong rounded-2xl px-5 py-4 max-w-[210px]">
-            <span class="font-tag text-[9px] tracking-[0.16em] uppercase text-[#4E7A5B]">Specimen No. 014</span>
-            <p class="font-display text-[17px] text-[#223529] mt-1.5">Great Bougainvillea</p>
-            <p class="font-tag text-[10px] tracking-wide uppercase text-[#8A9587] mt-1">CAS · Healthy</p>
-          </div>
+        
         </div>
       </div>
     </div>
@@ -670,42 +770,6 @@
     </button>
 
     <div id="plant-modal-body"></div>
-  </div>
-</div>
-
-<!-- ============================================================
-     QR SCANNER MODAL
-============================================================= -->
-<div id="scanner-modal" class="fixed inset-0 z-[90] hidden items-center justify-center px-4" role="dialog" aria-modal="true" aria-labelledby="scanner-title">
-  <div id="scanner-overlay" class="modal-overlay absolute inset-0 bg-[#101a14]/85 opacity-0"></div>
-
-  <div id="scanner-panel" class="modal-panel relative w-full max-w-sm opacity-0 translate-y-4">
-    <div class="flex items-center justify-between mb-4 px-1">
-      <h2 id="scanner-title" class="font-display text-lg text-white">Scan a Plant Tag</h2>
-      <button id="close-scanner" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20" aria-label="Close scanner">
-        <i data-lucide="x" style="width:16px;height:16px;color:white"></i>
-      </button>
-    </div>
-
-    <div class="relative aspect-square rounded-[24px] overflow-hidden bg-black">
-      <video id="scanner-video" class="w-full h-full object-cover hidden" playsinline muted autoplay></video>
-
-      <div id="scanner-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center px-8 gap-3">
-        <i data-lucide="camera" style="width:34px;height:34px;color:#8FAE85"></i>
-        <p id="scanner-status" class="font-body text-[13px] text-[#CFE3D6] leading-relaxed">Requesting camera access…</p>
-      </div>
-
-      <!-- corner brackets -->
-      <div class="pointer-events-none absolute inset-6" aria-hidden="true">
-        <span class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#8FAE85] rounded-tl-lg"></span>
-        <span class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#8FAE85] rounded-tr-lg"></span>
-        <span class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#8FAE85] rounded-bl-lg"></span>
-        <span class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[#8FAE85] rounded-br-lg"></span>
-        <div id="scan-line" class="scan-line absolute left-0 right-0 h-[2px] bg-[#8FAE85] shadow-[0_0_12px_2px_rgba(143,174,133,.8)] hidden"></div>
-      </div>
-    </div>
-
-    <p class="font-tag text-[10px] tracking-[0.1em] uppercase text-[#B9D5C0] text-center mt-5">Point your camera at a plant QR tag</p>
   </div>
 </div>
 
@@ -1173,116 +1237,6 @@ function renderPlantOfMonth(){
   }
   if(window.lucide) lucide.createIcons();
 }
-
-/* ================================================================
-   QR SCANNER MODAL
-================================================================= */
-const scannerModal = document.getElementById('scanner-modal');
-const scannerOverlay = document.getElementById('scanner-overlay');
-const scannerPanel = document.getElementById('scanner-panel');
-const scannerVideo = document.getElementById('scanner-video');
-const scannerPlaceholder = document.getElementById('scanner-placeholder');
-const scannerStatus = document.getElementById('scanner-status');
-const scanLine = document.getElementById('scan-line');
-const openScannerBtn = document.getElementById('open-scanner');
-const closeScannerBtn = document.getElementById('close-scanner');
-let activeStream = null;
-
-async function openScanner(){
-  lastFocusedEl = document.activeElement;
-  scannerModal.classList.remove('hidden');
-  scannerModal.classList.add('flex');
-  requestAnimationFrame(() => {
-    scannerOverlay.style.opacity = '1';
-    scannerPanel.style.opacity = '1';
-    scannerPanel.style.transform = 'translateY(0)';
-  });
-  document.body.style.overflow = 'hidden';
-  closeScannerBtn.focus();
-
-  scannerStatus.textContent = 'Requesting camera access…';
-  scannerVideo.classList.add('hidden');
-  scannerPlaceholder.classList.remove('hidden');
-  scanLine.classList.add('hidden');
-
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    scannerStatus.textContent = 'Camera access is not supported on this browser or device.';
-    return;
-  }
-
-  try {
-    activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    scannerVideo.srcObject = activeStream;
-    scannerVideo.classList.remove('hidden');
-    scannerPlaceholder.classList.add('hidden');
-    scanLine.classList.remove('hidden');
-
-    /* --------------------------------------------------------------
-       QR DECODING HOOK
-       Real-time decoding is not wired up in this build. To connect
-       a decoder (e.g. the html5-qrcode library), read frames from
-       `scannerVideo` on an interval or via requestAnimationFrame,
-       decode them, and on a successful match call
-       handlePlantScanResult(decodedPlantId) below to close the
-       scanner and open that plant's record. No scan result is
-       simulated here — each plant's QR tag should encode its `id`
-       from the `plants` table.
-    ---------------------------------------------------------------- */
-
-  } catch (err){
-    scannerVideo.classList.add('hidden');
-    scannerPlaceholder.classList.remove('hidden');
-    if(err && err.name === 'NotAllowedError'){
-      scannerStatus.textContent = 'Camera access was denied. Enable camera permissions in your browser settings to scan a plant tag.';
-    } else if(err && err.name === 'NotFoundError'){
-      scannerStatus.textContent = 'No camera was found on this device.';
-    } else {
-      scannerStatus.textContent = 'Camera is currently unavailable. You can still browse the registry below.';
-    }
-  }
-}
-
-function closeScanner(){
-  scannerOverlay.style.opacity = '0';
-  scannerPanel.style.opacity = '0';
-  scannerPanel.style.transform = 'translateY(16px)';
-  document.body.style.overflow = '';
-  if(activeStream){
-    activeStream.getTracks().forEach(t => t.stop());
-    activeStream = null;
-  }
-  setTimeout(() => { scannerModal.classList.add('hidden'); scannerModal.classList.remove('flex'); }, 300);
-  if(lastFocusedEl) lastFocusedEl.focus();
-}
-
-// Call this once a QR decoder (see hook above) successfully reads a
-// plant's id from its tag. Closes the scanner and opens that plant's
-// record, or shows a friendly message if the id isn't in the registry.
-function handlePlantScanResult(decodedPlantId){
-  closeScanner();
-  const id = parseInt(decodedPlantId, 10);
-  const plant = plants.find(p => p.id === id);
-  if(plant){
-    setTimeout(() => openPlantModal(id), 320);
-  } else {
-    console.warn('Scanned QR did not match a known plant id:', decodedPlantId);
-  }
-}
-
-openScannerBtn.addEventListener('click', openScanner);
-closeScannerBtn.addEventListener('click', closeScanner);
-scannerOverlay.addEventListener('click', closeScanner);
-document.addEventListener('keydown', (e) => {
-  if(e.key === 'Escape' && !scannerModal.classList.contains('hidden')) closeScanner();
-});
-scannerModal.addEventListener('keydown', (e) => {
-  if(e.key !== 'Tab') return;
-  const focusables = scannerPanel.querySelectorAll('button, a, [tabindex]:not([tabindex="-1"])');
-  if(!focusables.length) return;
-  const first = focusables[0], last = focusables[focusables.length - 1];
-  if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
-  else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
-});
 
 /* ================================================================
    INIT

@@ -9,10 +9,10 @@ declare(strict_types=1);
 */
 
 $host = 'localhost'; // Fixed: removed the web server port 8080
-$dbport = '3308';    // MySQL port
+$dbport = '3306';    // MySQL port
 $dbname = 'u724192156_plantinventory';
 $username = 'root';
-$password = '';
+$password = 'Testing123!';
 
 try {
     $pdo = new PDO(
